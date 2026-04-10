@@ -1,0 +1,26 @@
+</> HTML
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiFi Monitor</title>
+</head>
+<body>
+<h1>Connected Devices</h1>
+<ul id="list"></ul>
+
+<script>
+fetch('/api/clients')
+.then(res => res.json())
+.then(data => {
+    let list = document.getElementById("list");
+    data.forEach(d => {
+        let li = document.createElement("li");
+        li.innerText = d.ip + " - " + d.mac;
+        list.appendChild(li);
+    });
+});
+</script>
+
+</body>
+</html>
