@@ -4,23 +4,21 @@
 <html>
 <head>
     <title>WiFi Monitor</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<h1>Connected Devices</h1>
-<ul id="list"></ul>
 
-<script>
-fetch('/api/clients')
-.then(res => res.json())
-.then(data => {
-    let list = document.getElementById("list");
-    data.forEach(d => {
-        let li = document.createElement("li");
-        li.innerText = d.ip + " - " + d.mac;
-        list.appendChild(li);
-    });
-});
-</script>
+<body>
+
+<h1>📡 WiFi Monitoring Dashboard</h1>
+
+<div id="summary">
+    <h2>Total Users: <span id="users">0</span></h2>
+    <h2>Bandwidth: <span id="bandwidth">0</span></h2>
+</div>
+
+<div id="aps"></div>
+
+<script src="app.js"></script>
 
 </body>
 </html>
